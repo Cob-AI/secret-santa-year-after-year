@@ -1,0 +1,10 @@
+{
+  "brand": "Family Christmas",
+  "signedBrand": "Winter Circle",
+  "eventTitle": "Winter Secret Santa",
+  "generations": true,
+  "partners": true,
+  "special": {"type": "older-partners", "year": 2027},
+  "publicUrl": "https://exchange.example.org",
+  "push": true
+}

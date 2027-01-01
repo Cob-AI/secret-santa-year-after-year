@@ -1,0 +1,20 @@
+{
+  "brand": "Family Christmas",
+  "signedBrand": "Winter Circle",
+  "eventTitle": "Winter Secret Santa",
+  "giftLabel": "Joke gift draw",
+  "shareTitle": "Winter Circle",
+  "timeZone": "America/Toronto",
+  "zoneLabel": "Toronto",
+  "firstYear": 2027,
+  "opening": "12-26",
+  "deadline": "thanksgiving",
+  "dueTime": "19:00",
+  "dayStart": "07:00",
+  "dayEnd": "20:00",
+  "countdown": true,
+  "partners": true,
+  "households": false,
+  "generations": false,
+  "special": null
+}

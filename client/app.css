@@ -1,0 +1,2247 @@
+:root {
+  --ink: #103f34;
+  --soft: #456255;
+  --pine: #0d493b;
+  --mist: #e3eee7;
+  --paper: #faf5ea;
+  --card: #fffdf8;
+  --red: #a32638;
+  --gold: #b88735;
+  --line: #e0dccc;
+  --amber: #fff0c9;
+  --header: 3.8rem;
+  --covered: 3.8rem;
+  --serif: Georgia, serif;
+  font:
+    17px/1.47 -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  /* Focus and in-page jumps stop clear of the pinned bars. */
+  scroll-padding: calc(var(--covered) + 1.25rem) 0 5.5rem;
+  scrollbar-gutter: stable;
+  /* A tapped row flashes in our own green, not the browser's blue. */
+  -webkit-tap-highlight-color: rgb(16 63 52 / 8%);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Type */
+h1,
+h2,
+h3,
+p {
+  margin: 0 0 0.8rem;
+}
+h1 {
+  font: 500 clamp(2.1rem, 5vw, 2.9rem) / 1.08 var(--serif);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+h2 {
+  font-size: 1.22rem;
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+h3 {
+  font-size: 1.05rem;
+  line-height: 1.3;
+}
+p {
+  max-width: 60ch;
+}
+.muted,
+small {
+  font-size: 0.9rem;
+  color: var(--soft);
+}
+.season-label {
+  color: var(--red);
+  font-size: 0.94rem;
+  font-weight: 650;
+  margin-bottom: 0.35rem;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Controls */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+button,
+a.button {
+  cursor: pointer;
+  border: 0;
+  background: var(--pine);
+  color: white;
+  padding: 0.7rem 1.35rem;
+  border-radius: 2rem;
+  font-weight: 600;
+  min-height: 46px;
+  touch-action: manipulation;
+  transition:
+    background 0.16s,
+    transform 0.16s;
+}
+button:active {
+  transform: translateY(1px);
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+a.button {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+}
+button.light,
+a.button.light {
+  background: var(--mist);
+  color: var(--ink);
+}
+button.link {
+  color: var(--pine);
+  background: transparent;
+  padding: 0.55rem 0.65rem;
+  font-size: 0.94rem;
+}
+button.link.danger {
+  color: var(--red);
+}
+@media (hover: hover) {
+  button:hover,
+  a.button:hover {
+    background: #17644d;
+  }
+  button.light:hover,
+  a.button.light:hover {
+    background: #d3e4da;
+  }
+  button.link:hover {
+    background: var(--mist);
+  }
+}
+/* Drawn rather than typed, so a button keeps its exact name. */
+.choices [aria-pressed='true']::before {
+  content: '';
+  display: inline-block;
+  width: 0.36em;
+  height: 0.7em;
+  margin: 0 0.6em 0 0.2em;
+  border: solid currentColor;
+  border-width: 0 0.14em 0.14em 0;
+  transform: translateY(-0.08em) rotate(45deg);
+}
+:focus-visible {
+  outline: 3px solid #b96d10;
+  outline-offset: 3px;
+}
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+form p {
+  margin: 0;
+}
+form + form {
+  margin-top: 1.5rem;
+}
+label {
+  font-weight: 550;
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.94rem;
+}
+input,
+select,
+textarea {
+  min-height: 46px;
+  min-width: 0;
+  width: 100%;
+  background: var(--card);
+  border: 1px solid #8ba298;
+  border-radius: 12px;
+  padding: 0.65rem;
+  color: var(--ink);
+  font-size: 1rem;
+}
+/* WebKit can shrink native menus to a single line despite min-height. */
+select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 2rem;
+  text-overflow: ellipsis;
+  background-image:
+    linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position:
+    right 1.05rem center,
+    right 0.7rem center;
+  background-size: 0.35rem 0.35rem;
+  background-repeat: no-repeat;
+}
+input[type='checkbox'] {
+  width: 1.35rem;
+  height: 1.35rem;
+  min-height: 0;
+  accent-color: var(--pine);
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+/* Pinned navigation. Its measured height feeds --header. */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 1rem;
+  min-height: 3.75rem;
+  padding: 0 max(4%, (100% - 1100px) / 2);
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+header button:disabled {
+  opacity: 1;
+}
+header .brand,
+header .brand:hover {
+  font: 600 1.25rem var(--serif);
+  background: none;
+  color: var(--ink);
+  padding: 0;
+  border-radius: 6px;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+/* The selector keeps Android from swapping in a green emoji. */
+header .brand::before {
+  content: '✳\fe0e';
+  color: var(--red);
+  margin-right: 0.4em;
+  font-size: 1.15em;
+}
+header nav {
+  display: flex;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+header nav button.link {
+  min-height: 3.75rem;
+  padding: 0.55rem 0.75rem 0.4rem;
+  border-radius: 0;
+  border-bottom: 3px solid transparent;
+  color: var(--soft);
+  white-space: nowrap;
+}
+header nav button.link[aria-current='true'] {
+  color: var(--ink);
+  border-bottom-color: var(--red);
+}
+/* The underline alone marks a tab, so hovering never looks like a second one. */
+@media (hover: hover) {
+  header nav button.link:hover {
+    background: none;
+    color: var(--ink);
+  }
+}
+header button:active {
+  transform: none;
+}
+header button:focus-visible {
+  outline-offset: -3px;
+}
+header .brand:focus-visible {
+  outline-offset: 2px;
+}
+
+/* An admin's vote is needed, or the draw needs attention. Drawn with no width of its own,
+   so the tab keeps its exact name and all five still fit on one line. */
+header nav .badge::after {
+  content: '';
+  display: inline-block;
+  width: 0;
+  height: 0;
+  margin: 0 -0.6rem 0 0.1rem;
+  border: 0.25rem solid var(--red);
+  border-radius: 50%;
+  vertical-align: 0.45em;
+}
+
+/* Status sits under the navigation, then lets go once it has been read. */
+aside {
+  position: sticky;
+  top: calc(var(--header) + 0.5rem);
+  z-index: 9;
+  flex: none;
+  width: min(92%, 680px);
+  margin: 0.75rem auto 0;
+  padding: 0.75rem 1.1rem;
+  border-radius: 14px;
+  background: var(--mist);
+  box-shadow: 0 6px 20px rgb(16 63 52 / 16%);
+  overflow-wrap: anywhere;
+}
+aside.settled {
+  position: static;
+  box-shadow: none;
+}
+aside.error,
+.error {
+  background: #ffe5dd;
+  color: #841831;
+}
+
+/* Page */
+main,
+main:focus-visible {
+  flex: none;
+  width: min(92%, 1100px);
+  margin: 0 auto auto;
+  padding: 1.8rem 0 2.5rem;
+  outline: 0;
+}
+main:has(.scene) {
+  margin-block: auto;
+}
+footer {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(92%, 1100px);
+  min-height: 3.6rem;
+  margin: 0 auto;
+  padding: 0.4rem 0;
+  text-align: center;
+  font-size: 0.84rem;
+  color: #526c60;
+  border-top: 1px solid var(--line);
+}
+footer span {
+  flex: 1;
+  text-align: left;
+}
+footer .help {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0 0.4rem;
+  font-size: 0.84rem;
+}
+.help svg {
+  width: 1.3rem;
+  height: 1.3rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+section {
+  max-width: 640px;
+  margin: auto;
+}
+.compact {
+  max-width: 430px;
+}
+main,
+form,
+section,
+article,
+.card,
+.copy {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Grouped lists */
+.card,
+fieldset {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 1.1rem;
+  margin: 0 0 1rem;
+}
+.card > :last-child {
+  margin-bottom: 0;
+}
+.card.list {
+  padding-block: 0;
+}
+.foot {
+  margin: 0 0.3rem 1rem;
+  font-size: 0.9rem;
+  color: var(--soft);
+}
+form > .card,
+form > .foot,
+form > fieldset {
+  margin-bottom: 0;
+}
+form > .foot {
+  margin-bottom: 0.6rem;
+}
+article {
+  padding: 1.1rem 0;
+  border-top: 1px solid var(--line);
+}
+article.card {
+  padding: 1.1rem;
+}
+details {
+  border-top: 1px solid var(--line);
+}
+.list > details:first-child,
+details > summary + article,
+.notice details {
+  border-top: 0;
+}
+details[open] {
+  padding-bottom: 1.1rem;
+}
+summary {
+  position: relative;
+  min-height: 52px;
+  padding: 0.85rem 1.8rem 0.85rem 0;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+  list-style: none;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary::after {
+  content: '';
+  position: absolute;
+  top: 1.25rem;
+  right: 0.35rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border: solid var(--soft);
+  border-width: 0 2px 2px 0;
+  transform: rotate(-45deg);
+  transition: transform 0.16s;
+}
+details[open] > summary::after {
+  transform: rotate(45deg);
+}
+details details summary {
+  font-size: 0.97rem;
+}
+.notice {
+  padding: 1.05rem 1.1rem;
+  border-radius: 16px;
+  background: var(--mist);
+  margin: 0 0 1rem;
+}
+.notice p:last-child {
+  margin: 0;
+}
+.notice li {
+  margin-bottom: 0.5rem;
+}
+.notice.warning {
+  background: var(--amber);
+  color: #6c4000;
+}
+.notice.error {
+  background: #ffe5dd;
+  color: #841831;
+}
+fieldset {
+  min-width: 0;
+}
+/* A floated legend sits inside the card instead of across its edge. */
+legend {
+  float: left;
+  width: 100%;
+  padding: 0;
+  margin-bottom: 0.5rem;
+  font-size: 1.02rem;
+  font-weight: 650;
+}
+legend + * {
+  clear: both;
+}
+
+/* Landing and My draw */
+.scene {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 2vw;
+  max-width: 1030px;
+  margin: auto;
+}
+.scene .copy {
+  grid-area: 1/1;
+  padding-left: 3%;
+}
+.scene img {
+  aspect-ratio: 560 / 470;
+  width: 100%;
+  max-height: 53vh;
+  object-fit: contain;
+  grid-area: 1/2;
+}
+.scene h1 {
+  font-size: clamp(3rem, 6.2vw, 5.2rem);
+  line-height: 1.03;
+  letter-spacing: -0.05em;
+}
+.scene .copy > p {
+  max-width: 36ch;
+  font-size: 1.12rem;
+}
+.scene .actions {
+  margin-top: 1.4rem;
+}
+.scene .copy > .year {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--red);
+  margin-bottom: 0.9rem;
+}
+.scene .season-banner {
+  max-width: 440px;
+}
+.scene[aria-busy] .actions {
+  visibility: hidden;
+}
+.scene[aria-busy] .year a {
+  color: inherit;
+  animation: offer-reload 0s 3s backwards;
+}
+@keyframes offer-reload {
+  from {
+    visibility: hidden;
+  }
+  to {
+    visibility: visible;
+  }
+}
+.parcel,
+.parcel:hover {
+  width: 100%;
+  padding: 0;
+  background: transparent;
+  border-radius: 24px;
+  grid-area: 1/2;
+}
+.parcel img {
+  display: block;
+  margin-inline: auto;
+  transition: transform 0.28s;
+}
+@media (hover: hover) {
+  .parcel:hover img {
+    transform: rotate(3deg) scale(1.035);
+  }
+}
+.parcel:active img {
+  transform: scale(0.94);
+}
+.answer {
+  text-align: center;
+  padding: clamp(2.5rem, 9vw, 6rem) 1.25rem;
+  border-radius: 24px;
+  background: var(--pine);
+  color: var(--paper);
+  box-shadow:
+    inset 0 0 0 6px var(--pine),
+    inset 0 0 0 7px #dcb56c;
+  animation: unfold 0.48s ease-out;
+}
+.answer p {
+  margin: 1rem auto;
+}
+.answer h1 {
+  color: #ffdf9b;
+  font-size: clamp(2.5rem, 9vw, 4.25rem);
+}
+.answer button,
+.answer button:hover {
+  background: var(--paper);
+  color: var(--ink);
+  margin-top: 1rem;
+}
+@keyframes unfold {
+  from {
+    opacity: 0.1;
+    transform: translateY(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Rules sections */
+.tabs {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  margin: 0 0 1.25rem;
+  border-radius: 15px;
+  background: #ebe5d5;
+}
+.tabs button,
+.tabs button:hover {
+  flex: 1 1 auto;
+  min-height: 44px;
+  padding: 0.35rem 0.4rem;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.92rem;
+  white-space: nowrap;
+}
+.tabs button[aria-selected='true'] {
+  background: var(--card);
+  box-shadow: 0 1px 4px rgb(16 63 52 / 20%);
+}
+.tabs button:focus-visible {
+  outline-offset: 0;
+}
+/* Pinned under the navigation, unless the screen is too short to spare the room. */
+@media (min-height: 481px) {
+  :root:has(.tabs) {
+    scroll-padding-top: calc(var(--covered) + 4.75rem);
+  }
+  .tabs {
+    position: sticky;
+    top: calc(var(--header) + 0.4rem);
+    z-index: 3;
+    /* Hides the page behind the rounded corners and the gap above. */
+    box-shadow: 0 0 0 0.5rem var(--paper);
+  }
+  /* A status that is still pinned keeps its place, with the tabs below it. */
+  aside:not([hidden], .settled) ~ main .tabs {
+    top: calc(var(--covered) + 1rem);
+  }
+}
+.event h2,
+.quick-guide h2 {
+  font: 500 1.55rem/1.14 var(--serif);
+  letter-spacing: -0.03em;
+}
+.dates {
+  margin: 0;
+}
+.dates div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--line);
+}
+.dates div:last-child {
+  padding-bottom: 0;
+}
+.dates dt {
+  color: var(--soft);
+}
+.dates dd {
+  margin: 0;
+  font-weight: 650;
+  text-align: right;
+}
+.dates small {
+  display: block;
+  font-weight: 400;
+}
+/* Below My draw. Without a heading above it, the first row needs no line. */
+.season-details {
+  margin-top: 1.4rem;
+}
+.season-details .dates div:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.season-banner {
+  background: var(--mist);
+  padding: 0.75rem 1rem;
+  border-radius: 14px;
+  margin: 0 0 1rem;
+}
+/* On a phone the date and its time each get a line, instead of splitting “7 p.m.” */
+.season-banner strong {
+  display: block;
+  text-wrap: balance;
+}
+.season-banner p {
+  margin: 0.2rem 0 0;
+  font-size: 0.96rem;
+}
+.season-banner.attention {
+  background: var(--amber);
+  color: #6c3c06;
+}
+.season-banner.ticking {
+  background: var(--pine);
+  color: var(--paper);
+  text-align: center;
+}
+.season-banner.ticking p {
+  margin-inline: auto;
+}
+/* Not in Georgia. Its old-style figures make 60:00 look like letters. */
+.remaining {
+  display: block;
+  font-size: 3.1rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #ffde91;
+  font-variant-numeric: tabular-nums;
+}
+/* The timing fills the top edge of the card it applies to. */
+.docked {
+  --edge: 1.1rem;
+}
+.docked .season-banner {
+  margin: 0 calc(-1 * var(--edge));
+  padding: 0.75rem var(--edge);
+  border-radius: 17px 17px 0 0;
+}
+.register-timing .season-banner {
+  margin-block: -1.1rem 1rem;
+}
+.docked .season-banner + details {
+  border-top: 0;
+}
+/* Stands out without pushing the reply buttons off a phone screen. */
+.special-rule {
+  padding-block: 0.75rem;
+  background: #fff7e2;
+  border-color: #e6d09b;
+}
+.special-rule .season-label {
+  margin-bottom: 0.1rem;
+  font-size: 0.88rem;
+}
+.special-rule h2 {
+  margin-bottom: 0.2rem;
+  font-size: 1.08rem;
+}
+.special-rule > p:last-child {
+  font-size: 0.94rem;
+  line-height: 1.4;
+}
+/* Two equal answers. Neither looks chosen until one is. */
+.choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+.choices button {
+  min-height: 50px;
+  padding-inline: 0.6rem;
+  border: 1px solid #8ba298;
+  background: var(--card);
+  color: var(--ink);
+}
+.choices button[aria-pressed='true'] {
+  border-color: var(--pine);
+  background: var(--pine);
+  color: white;
+}
+@media (hover: hover) {
+  .choices button[aria-pressed='false']:hover {
+    background: var(--mist);
+  }
+}
+/* A full tap target that takes only the room its words need. */
+.my-reply > button.link {
+  display: block;
+  margin: 0.2rem auto -0.7rem;
+  color: var(--soft);
+  font-weight: 500;
+}
+
+/* Past picks */
+.past-list {
+  padding-block: 0;
+}
+.past-head,
+.past-fields label {
+  display: grid;
+  grid-template-columns: 3.2rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.5rem;
+  font-variant-numeric: tabular-nums;
+}
+.past-head {
+  padding: 0.75rem 0 0.5rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--soft);
+}
+.past-head span + span {
+  padding-left: 0.65rem;
+}
+/* Lines up with the name above it. */
+.past-saved button {
+  min-height: 44px;
+  margin-left: 3.7rem;
+  padding-block: 0.2rem;
+  text-align: left;
+}
+.actual-pick {
+  margin-top: 1rem;
+}
+.past-fields label {
+  padding: 0.25rem 0;
+  border-top: 1px solid var(--line);
+  font-size: 1rem;
+}
+.past-fields select {
+  border-color: transparent;
+  background-color: transparent;
+}
+.past-fields select:focus-visible {
+  outline-offset: -2px;
+}
+.past-fields select:has(option[value='']:checked) {
+  font-weight: 400;
+  color: #51695e;
+}
+.past-list > button.link {
+  width: 100%;
+  min-height: 52px;
+  padding-inline: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  font-size: 1rem;
+  text-align: left;
+}
+.past-list > button.link:focus-visible {
+  outline-offset: -3px;
+}
+/* Saving is reported in plain text. Below the past picks it stays clear of the
+   add-year button. */
+.save-status,
+.history-status {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--soft);
+}
+.history-status {
+  min-height: 2rem;
+  margin: 0 0.3rem 0.5rem;
+}
+.save-status.failed,
+.history-status.failed {
+  color: var(--red);
+  font-weight: 600;
+}
+.history-intro .actions button {
+  width: 100%;
+}
+.history-intro > .muted:last-child {
+  margin-top: 1rem;
+  text-align: center;
+}
+
+/* Register */
+.greeting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.greeting > div {
+  min-width: 0;
+}
+.greeting h1 {
+  margin: 0;
+  font-size: clamp(1.7rem, 7.5vw, 2.6rem);
+}
+.greeting img {
+  flex: none;
+  width: clamp(4.5rem, 20vw, 6.5rem);
+  aspect-ratio: 560 / 470;
+}
+.preferences {
+  position: relative;
+  margin-top: 1.6rem;
+}
+.preferences > h2 {
+  margin-bottom: 0.1rem;
+}
+.preferences > .muted {
+  margin-bottom: 0.6rem;
+}
+/* Room for a floating note above the first list, clear of this line. */
+@media (min-width: 781px) {
+  .preferences > .muted {
+    margin-bottom: 1.2rem;
+  }
+}
+.help-sheet h2:focus-visible,
+.profile-sheet h2:focus-visible,
+.profile-sheet h3:focus-visible,
+.picker h2:focus-visible {
+  outline: 0;
+}
+.chosen + .chosen {
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line);
+}
+.list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 0.75rem;
+}
+.list-head h3 {
+  margin: 0;
+}
+.list-head [data-pick] {
+  flex: none;
+  min-height: 44px;
+  padding: 0.4rem 1.1rem;
+  font-size: 0.94rem;
+}
+/* Beside the Preferences heading, so saving never moves the names. A failure takes
+   its own row in the list it belongs to. */
+.chosen .save-status {
+  position: absolute;
+  top: 0.15rem;
+  right: 0.2rem;
+}
+.chosen .save-status.failed {
+  position: static;
+  display: block;
+  margin-top: 0.3rem;
+}
+.save-actions:empty {
+  display: none;
+}
+.save-actions button {
+  padding-inline: 0;
+  margin-right: 0.8rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.chosen > .muted {
+  margin: 0.15rem 0 0;
+}
+.names {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  counter-reset: wish;
+}
+.switch:not([hidden]) + .names {
+  margin-top: 0;
+}
+.names li {
+  counter-increment: wish;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0;
+  border-top: 1px solid var(--line);
+}
+.names.ordered li::before {
+  content: counter(wish);
+  min-width: 1.2rem;
+  color: var(--red);
+  font-weight: 700;
+}
+.names li span {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.35;
+}
+.names li small {
+  display: block;
+}
+.names li button {
+  flex: none;
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+  font-size: 1.1rem;
+}
+.names li [data-remove] {
+  color: var(--soft);
+  font-size: 1.4rem;
+  font-weight: 400;
+}
+.ranking .switch {
+  margin-top: 0.75rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--line);
+}
+.switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 1.02rem;
+  font-weight: 600;
+}
+.switch small {
+  display: block;
+  margin-top: 0.15rem;
+  font-weight: 400;
+}
+.switch input {
+  -webkit-appearance: none;
+  appearance: none;
+  position: relative;
+  flex: none;
+  width: 3.2rem;
+  height: 1.95rem;
+  padding: 0;
+  border: 1px solid #6f8a7e;
+  border-radius: 2rem;
+  background: #dbe1d6;
+  cursor: pointer;
+  transition: background 0.16s;
+}
+.switch input::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: calc(1.95rem - 6px);
+  height: calc(1.95rem - 6px);
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 1px 3px rgb(16 63 52 / 35%);
+  transition: transform 0.16s;
+}
+.switch input:checked {
+  background: var(--pine);
+  border-color: var(--pine);
+}
+.switch input:checked::before {
+  transform: translateX(1.25rem);
+}
+
+/* Family */
+.family-head,
+.roster-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 0.8rem;
+  margin-bottom: 0.9rem;
+}
+.family-head h2,
+.roster-head h2 {
+  margin: 0;
+}
+.family-head button {
+  min-height: 44px;
+  padding: 0.4rem 1rem;
+  font-size: 0.9rem;
+}
+.reply-group {
+  margin-bottom: 1.2rem;
+}
+.reply-group h3 {
+  margin: 0 0 0.45rem 0.2rem;
+  font-size: 1rem;
+}
+/* Nobody gave this answer, so its count is enough. */
+.reply-group h3:last-child {
+  color: var(--soft);
+  font-weight: 500;
+}
+.family-list ul,
+.retired-list {
+  list-style: none;
+  margin: 0;
+}
+.family-list ul {
+  padding-block: 0;
+}
+.retired-list {
+  padding: 0;
+}
+.family-list li {
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem;
+  min-height: 48px;
+  padding: 0.6rem 0;
+}
+.family-list li:last-child {
+  border: 0;
+}
+.reply-edit small,
+.family-list small {
+  display: block;
+  font-weight: 500;
+}
+.submitted-by,
+.reply-edit .submitted-by,
+.family-list .submitted-by {
+  display: block;
+  line-height: 1.35;
+  font-size: 0.85rem;
+  margin: 0.2rem 0 0;
+  font-weight: 400;
+}
+
+/* Admin */
+.counts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  margin: 0 0 0.9rem;
+  text-align: center;
+}
+.counts div {
+  display: flex;
+  flex-direction: column-reverse;
+  padding: 0.55rem 0.3rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.counts .in {
+  background: var(--mist);
+}
+.counts .pending {
+  background: var(--amber);
+  color: #6c3c06;
+}
+.counts dt {
+  font-size: 0.9rem;
+}
+.counts dd {
+  margin: 0;
+  font: 600 1.5rem/1.2 var(--serif);
+  font-variant-numeric: tabular-nums;
+}
+.admin-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.admin-heading span {
+  color: var(--soft);
+  font-size: 0.88rem;
+}
+/* The family list. The counts double as its key. No reply is tinted because it needs
+   attention and stays blank below. The others show their mark. */
+.reply-edit .counts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 1rem;
+  margin-bottom: 0.4rem;
+}
+.reply-edit .counts div {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 0.35rem;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.reply-edit .counts .pending {
+  padding: 0.15rem 0.6rem;
+  border-radius: 8px;
+  background: rgb(184 135 53 / 14%);
+}
+.reply-edit .counts dt {
+  font-size: 0.86rem;
+}
+.reply-edit .counts dd {
+  font: inherit;
+  font-size: 0.94rem;
+  font-weight: 700;
+}
+.reply-edit .counts .in dt::before,
+.reply-edit .counts .out dt::before {
+  content: '✓';
+  margin-right: 0.3rem;
+  color: var(--pine);
+  font-weight: 700;
+}
+.reply-edit .counts .out dt::before {
+  content: '×';
+  color: var(--soft);
+}
+/* All three stay on one line at 320px. */
+@media (max-width: 360px) {
+  .reply-edit .counts {
+    column-gap: 0.5rem;
+  }
+  .reply-edit .counts .pending {
+    padding-inline: 0.45rem;
+  }
+}
+.access-note {
+  margin: 0.9rem 0 0;
+}
+/* Fixed columns, so a long name wraps instead of widening the page. */
+.roster {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.roster th,
+.roster td {
+  padding: 1px 0;
+  border-top: 1px solid var(--line);
+  font-weight: 400;
+  text-align: center;
+}
+.roster th:first-child {
+  padding-right: 0.4rem;
+  text-align: left;
+}
+.roster td {
+  color: var(--pine);
+  font-weight: 700;
+}
+.roster thead th {
+  z-index: 2;
+  width: 2.9rem;
+  height: 2.1rem;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--card);
+  color: var(--soft);
+  font-size: 0.78rem;
+  font-weight: 650;
+}
+.roster thead th:first-child {
+  width: auto;
+}
+.roster thead th:last-child {
+  width: 4.75rem;
+}
+.roster tbody tr:first-child > * {
+  border-top: 0;
+}
+button.member {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.4rem 0;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 550;
+  line-height: 1.25;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: rgb(13 73 59 / 30%);
+  text-underline-offset: 0.2em;
+}
+button.member:focus-visible {
+  outline-offset: -2px;
+}
+/* Sits close under the name, and leaves the whole button easy to tap. */
+.roster th small {
+  padding-bottom: 0.35rem;
+  pointer-events: none;
+}
+.reply-edit .member + small {
+  margin-top: -0.4rem;
+}
+.reply.out {
+  color: var(--soft);
+}
+.reply-edit > [data-add] {
+  width: 100%;
+  margin-top: 0.9rem;
+}
+@media (min-width: 560px) {
+  .roster thead th {
+    width: 4.5rem;
+    font-size: 0.84rem;
+  }
+  .roster thead th:last-child {
+    width: 6.5rem;
+  }
+}
+@media (max-width: 360px) {
+  .roster thead th {
+    width: 2.6rem;
+  }
+}
+/* Pinned like the tabs, with the same exceptions. The overlap hides any hairline gap. */
+@media (min-height: 481px) {
+  :root:has(.roster) {
+    scroll-padding-top: calc(var(--covered) + 3.4rem);
+  }
+  .roster thead th {
+    position: sticky;
+    top: var(--header);
+  }
+  aside:not([hidden], .settled) ~ main .roster thead th {
+    top: calc(var(--covered) + 0.5rem);
+  }
+}
+/* A late withdrawal. The owner's own notice comes first on the page. */
+.redraw-card {
+  max-width: 640px;
+  margin-inline: auto;
+  border: 2px solid var(--gold);
+}
+.redraw-card h2 {
+  font-size: 1.3rem;
+}
+.redraw-card .choices {
+  margin-bottom: 0.8rem;
+}
+.redraw-card .choices:last-child,
+.redraw-card .choices + .muted:not(:last-child) {
+  margin-bottom: 0;
+}
+.redraw-card.urgent {
+  background: var(--amber);
+}
+.redraw-card.changed {
+  background: var(--pine);
+  color: var(--paper);
+}
+.redraw-card.changed h2 {
+  color: #ffdf9b;
+  font: 500 1.9rem/1.1 var(--serif);
+}
+.redraw-card.changed button,
+.redraw-card.changed button:hover {
+  background: var(--paper);
+  color: var(--ink);
+}
+.redraw-left {
+  font-variant-numeric: tabular-nums;
+}
+.redraw-status {
+  border: 2px solid var(--gold);
+}
+article.redraw-status {
+  margin-bottom: 1.4rem;
+}
+.redraw-status.overdue {
+  background: var(--amber);
+}
+.redraw-status.done {
+  background: var(--mist);
+  border-color: var(--pine);
+}
+.redraw-state {
+  font-size: 1.15rem;
+}
+.redraw-status .tip-head {
+  margin-bottom: 0.2rem;
+}
+.redraw-status .remaining {
+  margin-bottom: 0.8rem;
+  color: var(--pine);
+  font-size: 2.6rem;
+}
+.redraw-status .counts {
+  margin-top: 0.8rem;
+}
+.redraw-status .redraw-invited {
+  margin: 0.8rem 0 0;
+}
+.redraw-status .redraw-invited + .counts {
+  margin-top: 0.4rem;
+}
+.redraw-options {
+  margin-top: 0.9rem;
+}
+.redraw-options[open] {
+  padding-bottom: 0;
+}
+.redraw-option + .redraw-option {
+  padding-top: 0.9rem;
+  margin-top: 0.9rem;
+  border-top: 1px solid var(--line);
+}
+.redraw-option h3,
+.redraw-option p {
+  margin-bottom: 0.4rem;
+}
+/* An open admin vote or a draw warning. Empty, it takes no room but stays in the page, so
+   the next one is announced. */
+.votes {
+  flex: none;
+  width: min(92%, 640px);
+  margin: 0 auto;
+}
+.votes:not(:empty) {
+  margin-top: 0.9rem;
+  padding: 0.7rem 1.1rem;
+  border-radius: 16px;
+  background: var(--amber);
+  color: #6c3c06;
+}
+.vote-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.vote-row p {
+  min-width: 0;
+  margin: 0;
+  line-height: 1.35;
+}
+.vote-row strong,
+.vote-row small {
+  display: block;
+}
+.votes small {
+  color: inherit;
+}
+.vote-row button {
+  flex: none;
+  min-height: 44px;
+  padding: 0.4rem 1.1rem;
+  font-size: 0.94rem;
+}
+/* A draw warning can share the notice with an open vote. */
+.votes .vote-row + .vote-row {
+  margin-top: 0.7rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid rgb(108 60 6 / 20%);
+}
+#draw-timing .vote-row {
+  padding-block: 0.75rem;
+}
+.redraw-status .vote-row {
+  margin-top: 0.9rem;
+}
+/* Stays in reach when a short screen has to scroll the details. */
+.vote-actions {
+  position: sticky;
+  bottom: 0;
+  display: grid;
+  gap: 0.6rem;
+  padding-block: 0.4rem;
+  background: var(--paper);
+}
+.vote-sheet .problem:not(:empty) {
+  margin-top: 0.8rem;
+}
+.vote-rules label + label {
+  margin-top: 0.9rem;
+}
+/* These keep their value in view while a draw or vote holds them. */
+.vote-rules select:disabled {
+  opacity: 0.6;
+}
+.tip .step {
+  display: block;
+}
+.draw-warning h3,
+.draw-warning p {
+  margin-bottom: 0.5rem;
+}
+.draw-problem ol {
+  margin: 0;
+  padding-left: 1.3rem;
+}
+.draw-problem li:last-child {
+  margin-bottom: 0;
+}
+.cancelled {
+  margin: 0.75rem 0;
+}
+.closing button {
+  width: 100%;
+  margin-bottom: 0.7rem;
+}
+/* Scheduling is the second choice, after starting now. */
+.closing form {
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+.closing form button,
+.closing form button:hover {
+  margin: 0;
+  background: var(--mist);
+  color: var(--ink);
+}
+#extension-fields {
+  display: grid;
+  gap: 0.55rem;
+}
+.alert-controls button {
+  display: block;
+  width: 100%;
+  margin: 0.6rem 0;
+}
+.alert-device {
+  font-weight: 600;
+}
+.alert-device:empty {
+  display: none;
+}
+.alert-result {
+  padding: 0.75rem 1rem;
+  background: var(--mist);
+  border-radius: 12px;
+}
+.alert-result.error {
+  background: #ffe5dd;
+}
+/* Takes no room, but stays in the page so its next text is announced. */
+.alert-result:empty {
+  margin: 0;
+  padding: 0;
+}
+.email-list h3,
+#save-list {
+  margin-top: 1.2rem;
+}
+.email-row {
+  display: grid;
+  gap: 0.16rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.email-list input[type='file'] {
+  font-weight: 400;
+}
+
+/* Short explanations. The button is a full tap target around a small circle, and
+   its margins keep the row as tall as its text. */
+.tip-head {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.8rem;
+}
+.tip-head > :first-child {
+  min-width: 0;
+  margin: 0;
+}
+.list-head .tip-head {
+  margin: 0;
+}
+.alert-controls .tip-head {
+  margin-top: 1rem;
+}
+.tip {
+  flex: none;
+}
+.tip button,
+.tip button:hover {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  min-height: 44px;
+  margin: -11px 0 -11px -4px;
+  padding: 0;
+  background: none;
+  color: var(--pine);
+  -webkit-tap-highlight-color: transparent;
+}
+.tip button span {
+  display: grid;
+  place-items: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  border: 1px solid #6f8a7e;
+  border-radius: 50%;
+  background: var(--card);
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.tip button:focus-visible {
+  outline-offset: -6px;
+}
+@media (hover: hover) {
+  .tip button:hover span {
+    background: var(--mist);
+  }
+}
+/* Fixed, so it never moves the page. Above the pinned navigation. */
+.tip [role='tooltip'] {
+  position: fixed;
+  z-index: 20;
+  width: max-content;
+  max-width: min(26rem, calc(100vw - 24px));
+  padding: 0.5rem 0.8rem;
+  border: 1px solid var(--gold);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 6px 20px rgb(16 63 52 / 22%);
+  font-size: 0.9rem;
+  font-weight: 400;
+  line-height: 1.4;
+  text-align: left;
+  text-wrap: balance;
+}
+/* On a touch or narrow screen the note takes its own row below the button, so it
+   covers nothing. The button keeps its place. The script uses the same query. */
+@media (hover: none), (pointer: coarse), (max-width: 780px) {
+  .tip-head,
+  .list-head {
+    display: grid;
+    grid-template-columns: fit-content(calc(100% - 40px)) auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: 0;
+  }
+  .list-head {
+    grid-template-columns: fit-content(calc(100% - 40px - 5.75rem)) auto minmax(5.75rem, 1fr);
+  }
+  .list-head [data-pick] {
+    grid-area: 1 / 3;
+    justify-self: end;
+  }
+  .list-head .tip-head,
+  .tip {
+    display: contents;
+  }
+  .tip [role='tooltip'] {
+    position: static;
+    grid-area: 2 / 1 / auto / -1;
+    justify-self: start;
+    max-width: 100%;
+    /* Clears the button's full tap target. */
+    margin-top: 0.75rem;
+    padding: 0.45rem 0.7rem;
+    background: var(--mist);
+    box-shadow: none;
+  }
+  .list-head [role='tooltip'] {
+    margin-block: 0.35rem 0.5rem;
+  }
+}
+
+/* How it works */
+.quick-guide ol {
+  list-style: none;
+  counter-reset: step;
+  margin-block: 1.3rem;
+}
+.quick-guide li {
+  position: relative;
+  counter-increment: step;
+  padding-left: 2.9rem;
+}
+.quick-guide li + li {
+  margin-top: 1.1rem;
+}
+.quick-guide li::before {
+  content: counter(step);
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--mist);
+  color: var(--pine);
+  font-weight: 700;
+}
+.quick-guide li p {
+  margin: 0.15rem 0 0;
+}
+.guide article {
+  padding: 1rem 0;
+}
+.guide article:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.guide article:last-child,
+.guide article:last-child > :last-child,
+.guide article p:last-child {
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+.guide article ol,
+.guide article ul {
+  max-width: 60ch;
+  margin: 0 0 0.8rem;
+  padding-left: 1.3rem;
+}
+.guide article li + li {
+  margin-top: 0.3rem;
+}
+.guide article h2 {
+  font-size: 1.08rem;
+  margin-bottom: 0.4rem;
+}
+
+/* Dialogs */
+.share-dialog,
+.help-sheet,
+.profile-sheet,
+.picker {
+  width: min(92vw, 30rem);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 1.4rem;
+  background: var(--paper);
+  color: var(--ink);
+  max-height: 90svh;
+}
+.share-dialog::backdrop,
+.help-sheet::backdrop,
+.profile-sheet::backdrop,
+.picker::backdrop {
+  background: rgb(9 41 33 / 55%);
+}
+.sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.4rem;
+}
+.sheet-head h2 {
+  margin: 0;
+}
+.sheet-head button {
+  margin-right: -0.65rem;
+}
+.help-sheet a.button {
+  margin-bottom: 0.7rem;
+}
+.help-sheet .address {
+  color: var(--ink);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  user-select: all;
+  -webkit-user-select: all;
+}
+.problem {
+  margin: 0;
+  color: var(--red);
+  font-weight: 600;
+}
+/* Nearly the whole window. The name and Close stay put while the details scroll. */
+.profile-sheet {
+  width: min(100vw - 1.25rem, 56rem);
+  max-width: none;
+  height: calc(100dvh - 1.25rem);
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+}
+.profile-sheet[open] {
+  display: flex;
+  flex-direction: column;
+}
+.profile-head {
+  flex: none;
+  padding: 0.5rem 1.25rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--card);
+}
+.profile-head .sheet-head {
+  gap: 0.6rem;
+  margin: 0;
+}
+.profile-head h2 {
+  flex: 1;
+  min-width: 0;
+  font: 500 1.5rem/1.15 var(--serif);
+  letter-spacing: -0.03em;
+}
+.profile-head .save-status {
+  flex: none;
+}
+.profile-head [data-close] {
+  flex: none;
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+  font-size: 1.7rem;
+  font-weight: 400;
+  line-height: 1;
+}
+/* Discard and Saving share one place beside Close. It is kept free from the start, so
+   the name never wraps again and nothing below moves when either appears. */
+.head-slot {
+  position: relative;
+  flex: none;
+  margin-right: 0.4rem;
+}
+.head-slot .save-status {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  white-space: nowrap;
+}
+.head-slot [data-discard],
+.head-slot [data-discard]:hover {
+  display: block;
+  min-height: 44px;
+  margin: 0;
+  padding-inline: 0;
+  background: none;
+  white-space: nowrap;
+}
+.head-slot [data-discard][hidden] {
+  display: block !important;
+}
+.head-slot [data-discard][hidden],
+.head-slot .save-status:not(:empty) + [data-discard] {
+  visibility: hidden;
+}
+.profile-body {
+  flex: 1;
+  min-height: 0;
+  padding: 1rem 1.25rem calc(1rem + env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.profile-body[inert] {
+  opacity: 0.6;
+}
+.profile-body form h3 {
+  margin: 0;
+}
+.facts {
+  padding-block: 0.3rem;
+}
+.facts div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.6rem 0;
+}
+.facts div + div {
+  border-top: 1px solid var(--line);
+}
+/* A label wraps between words only. The value beside it gives up the room instead. */
+.facts dt {
+  color: var(--soft);
+  overflow-wrap: normal;
+}
+.facts dd {
+  min-width: 0;
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+  text-wrap: balance;
+}
+.facts select {
+  min-width: 8.5rem;
+  font-weight: 600;
+}
+.facts .submitted-by {
+  display: block;
+  margin-top: 0.25rem;
+}
+/* A full tap target in a row as tall as the others. */
+.facts dd button,
+.facts dd button:hover {
+  position: relative;
+  margin-block: -0.6rem;
+  padding: 0 1.1rem 0 0;
+  background: none;
+  font-size: 1rem;
+}
+.facts dd button::after,
+.past-bar button::before {
+  content: '';
+  position: absolute;
+  top: calc(50% - 0.35rem);
+  right: 0.2rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(-45deg);
+}
+/* Lines up with the text above, even when the buttons wrap. */
+.access-actions .actions {
+  column-gap: 1.2rem;
+}
+.access-actions .link,
+.access-actions .link:hover {
+  padding-inline: 0;
+  background: none;
+}
+/* Past picks open over the details, under the same name and Close. */
+.past-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+.past-bar button {
+  position: relative;
+  min-height: 44px;
+  margin-left: -0.3rem;
+  padding-left: 1.2rem;
+}
+.past-bar button::before {
+  right: auto;
+  left: 0.4rem;
+  transform: rotate(135deg);
+}
+.member-past > * {
+  max-width: 36rem;
+  margin-inline: auto;
+}
+.member-past h3 {
+  margin-bottom: 0.3rem;
+}
+.past-years .muted {
+  margin-bottom: 0.6rem;
+}
+@media (min-width: 781px) {
+  .profile-body:not([hidden]):has(.facts + form) {
+    display: grid;
+    grid-template: auto auto 1fr / minmax(0, 1fr) minmax(0, 1.3fr);
+    align-items: start;
+    column-gap: 1rem;
+  }
+  .facts + form {
+    grid-area: 1 / 2 / span 3;
+  }
+  .facts ~ .withdrawal,
+  .facts ~ .access-actions {
+    grid-area: 2 / 1;
+  }
+  .withdrawal + .access-actions {
+    grid-row: 3;
+  }
+}
+@media (max-width: 360px) {
+  .profile-head,
+  .profile-body {
+    padding-inline: 0.85rem;
+  }
+}
+/* A fixed height, so searching never moves the controls. --room is the height
+   left above an on-screen keyboard. */
+.picker {
+  height: 38rem;
+  max-height: calc(var(--room, 100dvh) - 2.5rem);
+  margin-top: 1.25rem;
+  padding: 0.8rem 1rem 1rem;
+  overflow: hidden;
+}
+.picker[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+:root:has(.picker[open], .profile-sheet[open]) {
+  overflow: hidden;
+}
+.picker > * {
+  flex: none;
+}
+.picker-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.picker-bar h2 {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 1.05rem;
+  text-align: center;
+}
+.picker-bar button {
+  flex: none;
+  min-height: 44px;
+  padding: 0.4rem 1rem;
+  font-size: 0.94rem;
+}
+.picker-bar button.link {
+  padding-inline: 0.4rem;
+}
+.picker input[type='search'] {
+  -webkit-appearance: none;
+  appearance: none;
+}
+.picker > .muted {
+  margin: 0 0.3rem;
+}
+.picker > .picker-list {
+  flex: 0 1 auto;
+  min-height: 0;
+  margin: 0;
+  padding-block: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.picker-list label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 48px;
+  padding: 0.5rem 0;
+  font-size: 1rem;
+}
+.picker-list label + label {
+  border-top: 1px solid var(--line);
+}
+/* Dim, but still dark enough to read. */
+.picker-list label:has(:disabled) {
+  color: #64786e;
+  font-weight: 400;
+}
+.picker-list input {
+  flex: none;
+}
+.picker-list input:disabled {
+  opacity: 0.45;
+}
+.picker-list span {
+  min-width: 0;
+}
+.picker-list small {
+  display: block;
+  font-weight: 400;
+}
+@media (min-width: 781px) {
+  .picker {
+    margin-block: auto;
+  }
+}
+.share-dialog textarea {
+  line-height: 1.4;
+  resize: vertical;
+  max-height: 42svh;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.share-dialog [role='status'] {
+  font-size: 0.94rem;
+  min-height: 1.5em;
+}
+.share-dialog .actions button:first-child {
+  flex: 1;
+}
+
+@media (max-width: 780px) {
+  :root {
+    font-size: 16px;
+  }
+  /* A bottom sheet on a phone, a centred card with more room. */
+  .help-sheet {
+    width: 100%;
+    max-width: 100%;
+    margin-bottom: 0;
+    border-width: 1px 0 0;
+    border-radius: 22px 22px 0 0;
+    padding-bottom: calc(1.2rem + env(safe-area-inset-bottom));
+  }
+  main,
+  main:focus-visible {
+    padding: 1.4rem 0 2rem;
+  }
+  header .brand,
+  header .brand:hover {
+    font-size: 1.12rem;
+  }
+  header nav button.link {
+    min-height: 3.5rem;
+    padding-inline: 0.6rem;
+  }
+  header {
+    min-height: 3.5rem;
+  }
+  .scene {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    gap: 0;
+  }
+  .scene img {
+    max-height: 31svh;
+    max-width: 340px;
+  }
+  .scene .copy {
+    width: 100%;
+    padding: 0;
+  }
+  .scene h1 {
+    font-size: clamp(2.5rem, 11vw, 3.8rem);
+  }
+  .scene .actions {
+    justify-content: center;
+  }
+  .scene .copy > p {
+    margin-inline: auto;
+    font-size: 1rem;
+  }
+  .scene .copy > .year {
+    margin-bottom: 0.5rem;
+  }
+  .scene .season-banner {
+    margin-inline: auto;
+  }
+}
+/* Signed in, one row needs about 800px. Below that, with room to spare, the
+   tabs take their own full-width row and Sign out stays at the top right. */
+@media (max-width: 840px) {
+  header:has([data-act='logout']) {
+    padding-top: 0.2rem;
+  }
+  header:has([data-act='logout']) nav {
+    order: 3;
+    width: 100%;
+    margin: 0;
+  }
+  header:has([data-act='logout']) nav button.link {
+    flex: 1 1 auto;
+    min-height: 44px;
+    padding: 0.4rem 0.35rem 0.25rem;
+    font-size: 0.92rem;
+  }
+  header button[data-act='logout'] {
+    min-height: 44px;
+    padding-right: 0;
+  }
+}
+/* Both labels break after their first word, level with the date and its time. */
+@media (max-width: 380px) {
+  .dates dt {
+    width: min-content;
+    overflow-wrap: normal;
+  }
+  .dates dd {
+    white-space: nowrap;
+  }
+}
+@media (max-width: 360px) {
+  .card,
+  fieldset,
+  article.card {
+    padding-inline: 0.85rem;
+  }
+  .docked {
+    --edge: 0.85rem;
+  }
+  /* The greeting, each list title and the signed-out header keep to one line. */
+  .greeting {
+    gap: 0.75rem;
+  }
+  .greeting img {
+    width: 3.5rem;
+  }
+  .greeting .season-label {
+    font-size: 0.88rem;
+  }
+  .list-head {
+    grid-template-columns: fit-content(calc(100% - 40px - 5.25rem)) auto minmax(5.25rem, 1fr);
+  }
+  .list-head [data-pick] {
+    padding-inline: 0.85rem;
+  }
+  header {
+    column-gap: 0.5rem;
+  }
+  header nav button.link {
+    padding-inline: 0.35rem;
+    font-size: 0.88rem;
+  }
+  .dates,
+  .tabs button,
+  .tabs button:hover {
+    font-size: 0.88rem;
+  }
+  .tabs button,
+  .tabs button:hover {
+    padding-inline: 0.25rem;
+  }
+  /* All five destinations share one row at 320px. */
+  header:has([data-act='logout']) nav button.link {
+    padding-inline: 0.2rem;
+    font-size: 0.88rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scene:not([aria-busy]) .actions,
+  .scene:not([aria-busy]) .year {
+    animation: appear 150ms ease-out;
+  }
+  @keyframes appear {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0s !important;
+    transition: none !important;
+  }
+}
+@media (forced-colors: active) {
+  select,
+  .switch input {
+    appearance: auto;
+    background-image: none;
+  }
+  .switch input::before {
+    display: none;
+  }
+  header nav button.link:not([aria-current='true']) {
+    border-bottom-color: Canvas;
+  }
+  .tabs button[aria-selected='true'] {
+    outline: 2px solid Highlight;
+  }
+}

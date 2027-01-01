@@ -1,0 +1,17 @@
+**
+!package.json
+!server.mjs
+!recover.mjs
+!lib
+!lib/*.mjs
+lib/hosted.mjs
+!client
+!client/*.js
+!client/*.html
+!client/*.css
+!client/order.json
+!public
+!public/gift.svg
+!scripts
+!scripts/build.mjs
+!scripts/archive.mjs

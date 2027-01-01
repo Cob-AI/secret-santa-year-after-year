@@ -1,0 +1,35 @@
+{
+  "name": "christmas-draw",
+  "version": "0.1.0",
+  "license": "SUL-1.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Cob-AI/secret-santa-year-after-year.git"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.17"
+  },
+  "scripts": {
+    "recover": "node recover.mjs",
+    "start": "node server.mjs",
+    "test": "node scripts/test.mjs",
+    "check": "npm run build && node --check server.mjs && node --check dist/app.js && node --check dist/alerts.js",
+    "review": "python3 scripts/verify.py",
+    "build": "node scripts/compile.mjs",
+    "backup": "node scripts/archive.mjs backup",
+    "restore": "node scripts/archive.mjs restore",
+    "ci": "node scripts/check-source.mjs && npm run review"
+  },
+  "dependencies": {
+    "@vercel/blob": "3.0.0",
+    "@vercel/queue": "0.12.1",
+    "web-push": "4.0.0"
+  },
+  "overrides": {
+    "@vercel/queue": {
+      "minimatch": "11.0.33"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#faf5ea" />
+    <title>%%BRAND%% · %%GIFT_LABEL%%</title>
+    <link rel="stylesheet" href="./app.css" />
+    <link rel="icon" href="./gift.svg" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <header>
+      <button class="brand" disabled>%%BRAND%%</button>
+      <nav><button class="link" disabled>How it works</button></nav>
+    </header>
+    <aside role="status" hidden></aside>
+    <main tabindex="-1">
+      <div class="scene" aria-busy="true">
+        <img src="./gift.svg" alt="" fetchpriority="high" />
+        <div class="copy">
+          <p class="year" role="status"><a href="./">Taking a while? Reload</a></p>
+          <h1>A very merry<br />mystery.</h1>
+          <p>One name, one ridiculous gift. See who you drew this Christmas.</p>
+          <div class="actions">
+            <button data-page="login" disabled>Sign in</button>
+            <button data-page="join" class="link" disabled>First visit</button>
+          </div>
+        </div>
+      </div>
+    </main>
+    <footer>Private gift exchange</footer>
+    <noscript>Enable JavaScript to use the gift draw.</noscript>
+  </body>
+</html>

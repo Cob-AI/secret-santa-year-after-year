@@ -1,0 +1,28 @@
+services:
+  draw:
+    build: .
+    ports:
+      - "127.0.0.1:${SANTA_PORT:-4177}:${SANTA_PORT:-4177}"
+    volumes:
+      - records:/data
+      - snapshots:/backups
+      - ./settings.local.json:/config/site.json:ro
+    environment:
+      PORT: "${SANTA_PORT:-4177}"
+      SANTA_BACKUPS: /backups
+      SANTA_SETTINGS: /config/site.json
+      SANTA_SHARED: "${SANTA_SHARED:-0}"
+      SANTA_FIRST_CLAIM: "${SANTA_FIRST_CLAIM:-}"
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:'+process.env.PORT+'/health').then(r=>process.exit(r.ok?0:1))"]
+      interval: 5s
+      timeout: 4s
+      retries: 3
+    restart: unless-stopped
+volumes:
+  records:
+  snapshots:
